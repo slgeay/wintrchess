@@ -6,8 +6,7 @@ import PageWrapper from "@/components/layout/PageWrapper";
 import Settings from "./pages/Settings";
 import { removeDefaultConsentLink } from "@/lib/consent";
 
-const AccountSection = lazy(() => import("./components/categories/Account"));
-
+// rpi5-selfhost: account category removed (single-user build)
 const BoardAndPiecesSection = lazy(
     () => import("./components/categories/BoardAndPieces")
 );
@@ -36,7 +35,6 @@ function App() {
                 <Route path="/settings" element={<Settings/>}>
                     <Route index element={<Navigate to="/settings/theme"/>} />
 
-                    <Route path="/settings/account" element={<AccountSection/>} />
                     <Route path="/settings/theme" element={<BoardAndPiecesSection/>} />
                     <Route path="/settings/bugs" element={<BugReportingSection/>} />
                 </Route>
