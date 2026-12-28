@@ -51,6 +51,11 @@ router.post("/analysis/archive/add", async (req, res) => {
 
     const gameId = req.query.id?.toString();
 
+    // Reject malformed ids before they reach Mongo, where an
+    // invalid id would raise a CastError inside this async handler
+    if (gameId && !Types.ObjectId.isValid(gameId))
+        return res.sendStatus(StatusCodes.BAD_REQUEST);
+
     const existingGame = gameId
         ? await ArchivedGame.findById(gameId)
         : null;
@@ -93,6 +98,11 @@ router.post("/analysis/archive/delete", async (req, res) => {
     const gameIds: string[] = req.body;
 
     if (!z.string().array().safeParse(gameIds).success)
+        return res.sendStatus(StatusCodes.BAD_REQUEST);
+
+    // Reject malformed ids before they reach Mongo, where an
+    // invalid id would raise a CastError inside this async handler
+    if (!gameIds.every(gameId => Types.ObjectId.isValid(gameId)))
         return res.sendStatus(StatusCodes.BAD_REQUEST);
 
     const deletion = await ArchivedGame.deleteMany({
