@@ -8,6 +8,7 @@ import APIResponse from "@/types/APIResponse";
 import { GameSourceType } from "@/components/chess/GameSelector/GameSource";
 import getChessComGames from "@/lib/games/chessCom";
 import getLichessGames from "@/lib/games/lichess";
+import getCombinedGames from "@/lib/games/combined";
 import Dialog from "@/components/common/Dialog";
 import Loader from "@/components/common/Loader";
 import LogMessage from "@/components/common/LogMessage";
@@ -33,6 +34,9 @@ async function fetchGames(
             return await getChessComGames(username, month, year);
         case "LICHESS":
             return await getLichessGames(username, month, year);
+        // rpi5-selfhost: Chess.com + Lichess searched together
+        case "COMBINED":
+            return await getCombinedGames(username, month, year);
         default:
             return { status: StatusCodes.OK };
     }

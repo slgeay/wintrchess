@@ -3,7 +3,12 @@ import { create } from "zustand";
 
 import Game from "shared/types/game/Game";
 import LocalStorageKey from "@/constants/LocalStorageKey";
-import { GameSource, GameSourceType, getGameSource } from "@/components/chess/GameSelector/GameSource";
+import {
+    GameSource,
+    GameSourceType,
+    getDefaultFieldInput,
+    getGameSource
+} from "@/components/chess/GameSelector/GameSource";
 import useLocalStorage from "./useLocalStorage";
 
 export type SelectedGame = Game | string | null;
@@ -44,7 +49,8 @@ function useGameSelector() {
     );
 
     const savedCurrentFieldInput = useMemo(() => (
-        savedFieldInputs[savedGameSource.key] || ""
+        savedFieldInputs[savedGameSource.key]
+        || getDefaultFieldInput(savedGameSource.key)
     ), [savedGameSource.key, savedFieldInputs]);
 
     function setSavedFieldInput(

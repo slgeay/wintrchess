@@ -7,7 +7,8 @@ import PieceColour from "shared/constants/PieceColour";
 import {
     GameSource,
     GameSourceType,
-    GameSelectorButton
+    GameSelectorButton,
+    getDefaultFieldInput
 } from "@/components/chess/GameSelector/GameSource";
 import useGameSelector from "@/hooks/useGameSelector";
 import useAnalysisBoardStore from "@/apps/features/analysis/stores/AnalysisBoardStore";
@@ -25,7 +26,8 @@ const sourcePlaceholderKeys: Record<GameSourceType, string> = {
     PGN: "pgn",
     FEN: "fen",
     CHESS_COM: "chessCom",
-    LICHESS: "lichess"
+    LICHESS: "lichess",
+    COMBINED: "combined"
 };
 
 function GameSelector({
@@ -56,7 +58,7 @@ function GameSelector({
     ] = useState(saveLocalStorage ? savedFieldInputs : {});
 
     const currentFieldInput = useMemo(() => (
-        fieldInputs[gameSource.key] || ""
+        fieldInputs[gameSource.key] || getDefaultFieldInput(gameSource.key)
     ), [gameSource.key, fieldInputs]);
 
     const [
