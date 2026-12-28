@@ -12,7 +12,7 @@ const router = Router();
 
 router.use(path,
     express.text(),
-    accountAuthenticator()
+    asyncHandler(accountAuthenticator())
 );
 
 router.post("/change-username", asyncHandler(async (req, res) => {

@@ -16,7 +16,7 @@ const path = "/analysis/analyse";
 const router = Router();
 
 router.use(path,
-    analysisAuthenticator,
+    asyncHandler(analysisAuthenticator),
     express.json({ limit: "1mb" })
 );
 
@@ -28,20 +28,16 @@ router.post(path, asyncHandler(async (req, res) => {
 
     const stateTree = deserializeNode(serializedStateTree);
 
-    try {
-        const gameAnalysis = getGameAnalysis(stateTree, {
-            includeBrilliant: req.query.brilliant == "true",
-            includeCritical: req.query.critical == "true",
-            includeTheory: req.query.theory == "true"
-        });
+    const gameAnalysis = getGameAnalysis(stateTree, {
+        includeBrilliant: req.query.brilliant == "true",
+        includeCritical: req.query.critical == "true",
+        includeTheory: req.query.theory == "true"
+    });
 
-        res.json({
-            ...gameAnalysis,
-            stateTree: serializeNode(gameAnalysis.stateTree)
-        });
-    } catch {
-        res.sendStatus(StatusCodes.INTERNAL_SERVER_ERROR);
-    }
+    res.json({
+        ...gameAnalysis,
+        stateTree: serializeNode(gameAnalysis.stateTree)
+    });
 }));
 
 export default router;

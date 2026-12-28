@@ -19,7 +19,7 @@ const router = Router();
 const maximumArchiveSize = Number(process.env.MAXIMUM_ARCHIVE_SIZE) || 50;
 
 router.use("/analysis/archive",
-    accountAuthenticator(),
+    asyncHandler(accountAuthenticator()),
     express.json({ limit: "500kb" })
 );
 

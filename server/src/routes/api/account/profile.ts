@@ -9,7 +9,7 @@ const path = "/profile";
 
 const router = Router();
 
-router.use(path, accountAuthenticator());
+router.use(path, asyncHandler(accountAuthenticator()));
 
 router.get(path, asyncHandler(async (req, res) => {
     if (!req.user) {

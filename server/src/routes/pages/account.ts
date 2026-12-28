@@ -2,6 +2,7 @@ import { Router } from "express";
 
 import { accountAuthenticator } from "@/lib/security/account";
 import appRouter from "@/lib/appRouter";
+import asyncHandler from "@/lib/asyncHandler";
 
 const router = Router();
 
@@ -26,7 +27,7 @@ router.get(/^\/(signin|signup)/,
 // });
 
 router.get("/auth/reset-password",
-    accountAuthenticator(true),
+    asyncHandler(accountAuthenticator(true)),
     appRouter("account/resetPassword.html")
 );
 

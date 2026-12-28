@@ -18,7 +18,7 @@ router.post(path, asyncHandler(async (req, res) => {
 
     // If password is incorrect
     if (password != process.env.INTERNAL_PASSWORD) {
-        res.sendStatus(StatusCodes.UNAUTHORIZED);
+        return res.sendStatus(StatusCodes.UNAUTHORIZED);
     }
 
     // Create session
