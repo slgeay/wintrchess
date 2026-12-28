@@ -1,14 +1,12 @@
 import { Router } from "express";
 
-import captchaRouter from "./captcha";
-import analysisSessionRouter from "./analysisSession";
 import changeUsernameRouter from "./changeUsername";
 
+// rpi5-selfhost: the CAPTCHA (/auth/captcha) and session
+// (/auth/analysis-session) routes are no longer served.
 const router = Router();
 
 router.use("/auth",
-    captchaRouter,
-    analysisSessionRouter,
     changeUsernameRouter
 );
 
