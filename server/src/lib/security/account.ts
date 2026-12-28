@@ -7,7 +7,7 @@ import getAuth from "@/lib/auth";
 export const secureCookieOptions: CookieOptions = {
     httpOnly: true,
     sameSite: true,
-    secure: true
+    secure: (process.env.ORIGIN || "").startsWith("https://")
 };
 
 /**
