@@ -4,6 +4,7 @@ import { StatusCodes } from "http-status-codes";
 import schemas from "shared/constants/account/schemas";
 import { accountAuthenticator } from "@/lib/security/account";
 import { User } from "@/database/models/account";
+import asyncHandler from "@/lib/asyncHandler";
 
 const path = "/change-username";
 
@@ -14,7 +15,7 @@ router.use(path,
     accountAuthenticator()
 );
 
-router.post("/change-username", async (req, res) => {
+router.post("/change-username", asyncHandler(async (req, res) => {
     if (!req.user) {
         return res.sendStatus(StatusCodes.UNAUTHORIZED);
     }
@@ -35,6 +36,6 @@ router.post("/change-username", async (req, res) => {
     );
 
     res.sendStatus(StatusCodes.OK);
-});
+}));
 
 export default router;

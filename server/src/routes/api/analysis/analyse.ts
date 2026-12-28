@@ -9,6 +9,7 @@ import {
 } from "shared/types/game/position/StateTreeNode";
 import { getGameAnalysis } from "shared/lib/reporter/report";
 import analysisAuthenticator from "@/lib/security/analysis";
+import asyncHandler from "@/lib/asyncHandler";
 
 const path = "/analysis/analyse";
 
@@ -19,7 +20,7 @@ router.use(path,
     express.json({ limit: "1mb" })
 );
 
-router.post(path, async (req, res) => {
+router.post(path, asyncHandler(async (req, res) => {
     const serializedStateTree: SerializedStateTreeNode = req.body;
 
     if (!stateTreeNodeSchema.safeParse(serializedStateTree).success)
@@ -41,6 +42,6 @@ router.post(path, async (req, res) => {
     } catch {
         res.sendStatus(StatusCodes.INTERNAL_SERVER_ERROR);
     }
-});
+}));
 
 export default router;

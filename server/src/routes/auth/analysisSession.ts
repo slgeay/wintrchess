@@ -8,6 +8,7 @@ import { randomBytes } from "crypto";
 import Cookie from "shared/constants/Cookie";
 import AnalysisSession from "@/database/models/AnalysisSession";
 import { secureCookieOptions } from "@/lib/security/account";
+import asyncHandler from "@/lib/asyncHandler";
 
 const path = "/analysis-session";
 
@@ -25,7 +26,7 @@ const payloadSchema = z.object({
 
 router.use(path, express.json());
 
-router.post(path, async (req, res) => {
+router.post(path, asyncHandler(async (req, res) => {
     const payload: Payload = req.body;
 
     if (!payloadSchema.safeParse(payload).success) {
@@ -73,6 +74,6 @@ router.post(path, async (req, res) => {
     );
 
     res.send(sessionToken);
-});
+}));
 
 export default router;

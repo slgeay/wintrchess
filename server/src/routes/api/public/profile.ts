@@ -3,10 +3,11 @@ import { StatusCodes } from "http-status-codes";
 
 import { UserProfile } from "shared/types/UserProfile";
 import { User } from "@/database/models/account";
+import asyncHandler from "@/lib/asyncHandler";
 
 const router = Router();
 
-router.get("/profile/:username", async (req, res) => {
+router.get("/profile/:username", asyncHandler(async (req, res) => {
     const user = await User.findOne({
         username: req.params.username
     }).lean();
@@ -21,6 +22,6 @@ router.get("/profile/:username", async (req, res) => {
         roles: user.roles,
         createdAt: user.createdAt.toISOString()
     } satisfies UserProfile);
-});
+}));
 
 export default router;

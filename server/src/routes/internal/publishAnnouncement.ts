@@ -5,6 +5,7 @@ import { isEmpty } from "lodash-es";
 import { Announcement, announcementSchema } from "shared/types/Announcement";
 import AnnouncementModel from "@/database/models/Announcement";
 import internalAuthenticator from "@/lib/security/internal";
+import asyncHandler from "@/lib/asyncHandler";
 
 const path = "/announcement/publish";
 
@@ -15,7 +16,7 @@ router.use(path,
     internalAuthenticator()
 );
 
-router.post(path, async (req, res) => {
+router.post(path, asyncHandler(async (req, res) => {
     const announcement: Announcement = req.body;
 
     if (isEmpty(announcement)) {
@@ -32,6 +33,6 @@ router.post(path, async (req, res) => {
     );
 
     res.sendStatus(StatusCodes.OK);
-});
+}));
 
 export default router;

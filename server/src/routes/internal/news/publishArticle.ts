@@ -5,6 +5,7 @@ import { v4 as uuidv4 } from "uuid";
 
 import NewsArticle from "@/database/models/NewsArticle";
 import internalAuthenticator from "@/lib/security/internal";
+import asyncHandler from "@/lib/asyncHandler";
 
 const path = "/news/publish";
 
@@ -27,7 +28,7 @@ router.use(path,
     internalAuthenticator()
 );
 
-router.post(path, async (req, res) => {
+router.post(path, asyncHandler(async (req, res) => {
     const article: z.infer<typeof requestSchema> = req.body;
 
     if (!requestSchema.safeParse(article).success) {
@@ -41,6 +42,6 @@ router.post(path, async (req, res) => {
     );
 
     res.sendStatus(StatusCodes.OK);
-});
+}));
 
 export default router;

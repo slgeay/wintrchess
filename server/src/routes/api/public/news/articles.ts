@@ -3,12 +3,13 @@ import { StatusCodes } from "http-status-codes";
 import { omit } from "lodash-es";
 
 import NewsArticle from "@/database/models/NewsArticle";
+import asyncHandler from "@/lib/asyncHandler";
 
 const router = Router();
 
 const articlesPerPage = 10;
 
-router.get("/news", async (req, res) => {
+router.get("/news", asyncHandler(async (req, res) => {
     const articleId = req.query.id?.toString();
 
     const page = Math.max(1,
@@ -34,6 +35,6 @@ router.get("/news", async (req, res) => {
             article => omit(article, ["content"])
         ));
     }
-});
+}));
 
 export default router;

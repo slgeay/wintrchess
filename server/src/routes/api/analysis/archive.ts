@@ -12,6 +12,7 @@ import ArchivedGame from "@/database/models/ArchivedGame";
 import { GameArchive } from "shared/types/game/ArchivedGame";
 import { accountAuthenticator } from "@/lib/security/account";
 import * as Archive from "@/lib/gameArchive";
+import asyncHandler from "@/lib/asyncHandler";
 
 const router = Router();
 
@@ -22,7 +23,7 @@ router.use("/analysis/archive",
     express.json({ limit: "500kb" })
 );
 
-router.get("/analysis/archive", async (req, res) => {
+router.get("/analysis/archive", asyncHandler(async (req, res) => {
     if (!req.user?.id)
         return res.sendStatus(StatusCodes.UNAUTHORIZED);
 
@@ -38,9 +39,9 @@ router.get("/analysis/archive", async (req, res) => {
     );
 
     res.json(archive);
-});
+}));
 
-router.post("/analysis/archive/add", async (req, res) => {
+router.post("/analysis/archive/add", asyncHandler(async (req, res) => {
     if (!req.user?.id)
         return res.sendStatus(StatusCodes.UNAUTHORIZED);
 
@@ -84,9 +85,9 @@ router.post("/analysis/archive/add", async (req, res) => {
     });
 
     res.send(archiveEntry._id.toString());
-});
+}));
 
-router.post("/analysis/archive/delete", async (req, res) => {
+router.post("/analysis/archive/delete", asyncHandler(async (req, res) => {
     if (!req.user?.id)
         return res.sendStatus(StatusCodes.UNAUTHORIZED);
 
@@ -104,6 +105,6 @@ router.post("/analysis/archive/delete", async (req, res) => {
         return res.sendStatus(StatusCodes.NOT_FOUND);
 
     res.sendStatus(StatusCodes.OK);
-});
+}));
 
 export default router;
