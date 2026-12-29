@@ -11,7 +11,8 @@ import useAnalyseGame from "@analysis/hooks/useAnalyseGame";
 function getStatusTitle(status: AnalysisStatus) {
     const statusTitles: Record<string, string | undefined> = {
         [AnalysisStatus.EVALUATING]: "progressReporter.evaluating",
-        [AnalysisStatus.AWAITING_CAPTCHA]: "progressReporter.awaitingCaptcha"
+        // rpi5-selfhost: no CAPTCHA - this step classifies the evaluated moves
+        [AnalysisStatus.AWAITING_CAPTCHA]: "progressReporter.classifying"
     };
 
     return statusTitles[status];
