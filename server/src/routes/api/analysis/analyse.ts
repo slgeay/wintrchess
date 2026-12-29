@@ -28,10 +28,18 @@ router.post(path, asyncHandler(async (req, res) => {
 
     const stateTree = deserializeNode(serializedStateTree);
 
+    // rpi5-selfhost: special classifications default ON when the query param
+    // is absent or exactly "true"; any other PRESENT value keeps the previous
+    // OFF behavior — including the literal "undefined" the client's realtime
+    // path (useRealtimeAnalyser) can send, which a plain opt-out (!= "false")
+    // would wrongly turn ON. Explicit opt-out: ?brilliant=false etc. The web
+    // client always sends explicit params (user settings), so its behavior is
+    // unchanged; bare POSTs (e.g. the auto-analyse pipeline) get the full set.
+    const enabled = (v: unknown) => v === undefined || v === "true";
     const gameAnalysis = getGameAnalysis(stateTree, {
-        includeBrilliant: req.query.brilliant == "true",
-        includeCritical: req.query.critical == "true",
-        includeTheory: req.query.theory == "true"
+        includeBrilliant: enabled(req.query.brilliant),
+        includeCritical: enabled(req.query.critical),
+        includeTheory: enabled(req.query.theory)
     });
 
     res.json({
