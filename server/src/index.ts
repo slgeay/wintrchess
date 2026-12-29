@@ -16,7 +16,10 @@ dotenv.config();
 const port = process.env.PORT || 8080;
 const nodeEnv = process.env.NODE_ENV || "production";
 
-const coreCount = os.cpus().length;
+// rpi5-selfhost: CLUSTER_WORKERS overrides the fleet size (default: one
+// worker per CPU core, upstream behavior). Single-user selfhosts pin it
+// to 1 so the web server stays off the analysis engine's core.
+const coreCount = Math.max(1, parseInt(process.env.CLUSTER_WORKERS || "", 10) || os.cpus().length);
 
 // Worker restart throttling: at most this many reforks per worker
 // per window, so a persistent fault (e.g. a database outage) cannot
