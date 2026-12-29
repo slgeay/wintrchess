@@ -53,7 +53,8 @@
             "pgn": "Paste PGN...",
             "fen": "FEN string...",
             "chessCom": "Chess.com username...",
-            "lichess": "Lichess username..."
+            "lichess": "Lichess username...",
+            "combined": "Chess.com or Lichess username..."
         },
         "searchGamesButton": "Search Games",
         "uploadPGNButton": "Upload PGN File",

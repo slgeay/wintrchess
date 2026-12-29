@@ -59,6 +59,10 @@
     border-radius: 5px;
 }
 
+.sourceIcon {
+    width: 100%;
+}
+
 .copyButton {
     background-color: var(--ui-shade-4);
 }

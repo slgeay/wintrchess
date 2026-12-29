@@ -4,11 +4,13 @@ import { Tooltip } from "react-tooltip";
 import { truncate, uniqueId } from "lodash-es";
 
 import { GameResult, getOpinionatedGameResult } from "shared/constants/game/GameResult";
+import GameSourceName from "shared/constants/game/GameSourceName";
 import TimeControl from "shared/constants/game/TimeControl";
 import { formatDate } from "shared/lib/utils/date";
 import GameListingMetadata from "./GameListingMetadata";
 import Button from "@/components/common/Button";
 import displayToast from "@/lib/toast";
+import { getGameSourceName } from "@/lib/gameSource";
 
 import GameListingProps from "./GameListingProps";
 import * as styles from "./GameListing.module.css";
@@ -25,6 +27,14 @@ import iconGameResultsOpinionatedWin from "@assets/img/gameResults/opinionated_w
 import iconGameResultsOpinionatedLose from "@assets/img/gameResults/opinionated_lose.png";
 import iconGameResultsUnknown from "@assets/img/gameResults/unknown.png";
 import iconInterfaceCopy from "@assets/img/interface/copy.svg";
+import iconConnectionsChessCom from "@assets/img/connections/chesscom.png";
+import iconConnectionsLichess from "@assets/img/connections/lichess.svg";
+
+// rpi5-selfhost: game source icons (Chess.com / Lichess)
+const gameSourceIcons: Record<GameSourceName, string> = {
+    [GameSourceName.CHESS_COM]: iconConnectionsChessCom,
+    [GameSourceName.LICHESS]: iconConnectionsLichess
+};
 
 const timeControlIcons = {
     [TimeControl.BULLET]: iconTimeControlsBullet,
@@ -82,6 +92,8 @@ function GameListing<T extends GameListingMetadata>({
             : game.players.white.result;
     }, [game, perspective]);
 
+    const gameSourceName = useMemo(() => getGameSourceName(game), [game]);
+
     const listingId = useMemo(uniqueId, []);
 
     function copyPGN() {
@@ -112,6 +124,14 @@ function GameListing<T extends GameListingMetadata>({
             onClick={event => event.stopPropagation()}
         />}
         
+        {gameSourceName && <div style={{ width: "22px" }}>
+            <img
+                className={styles.sourceIcon}
+                src={gameSourceIcons[gameSourceName]}
+                title={gameSourceName}
+            />
+        </div>}
+
         {game.timeControl && <div style={{ width: "30px" }}>
             <img
                 className={styles.timeControlIcon}

@@ -12,6 +12,7 @@ import {
 } from "@/lib/profileImages";
 import getChessComGames from "@/lib/games/chessCom";
 import getLichessGames from "@/lib/games/lichess";
+import getCombinedGames from "@/lib/games/combined";
 import parsePgn from "@/lib/games/pgn";
 import parseFenString from "@/lib/games/fen";
 
@@ -79,7 +80,13 @@ function useImportGame() {
                         date.getMonth() + 1,
                         date.getFullYear()
                     )
-                    : await getLichessGames(
+                    : savedGameSource.key == GameSource.LICHESS.key
+                    ? await getLichessGames(
+                        savedCurrentFieldInput,
+                        date.getMonth() + 1,
+                        date.getFullYear()
+                    )
+                    : await getCombinedGames(
                         savedCurrentFieldInput,
                         date.getMonth() + 1,
                         date.getFullYear()

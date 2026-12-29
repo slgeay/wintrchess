@@ -56,6 +56,8 @@ export function getArchivedGameMetadata<T extends ArchivedGameMetadata>(
         initialPosition: game.initialPosition,
         players: game.players,
         timeControl: game.timeControl,
-        variant: game.variant
+        variant: game.variant,
+        // rpi5-selfhost: keep the source so archived rows show their icon
+        source: game.source
     };
 }

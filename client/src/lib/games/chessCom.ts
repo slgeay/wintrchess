@@ -1,6 +1,7 @@
 import { StatusCodes } from "http-status-codes";
 
 import Game from "shared/types/game/Game";
+import GameSourceName from "shared/constants/game/GameSourceName";
 import { GameResult } from "shared/constants/game/GameResult";
 import TimeControl from "shared/constants/game/TimeControl";
 import Variant from "shared/constants/game/Variant";
@@ -93,7 +94,8 @@ async function getChessComGames(
                     result: gameResultCodes[game.black.result] || GameResult.UNKNOWN
                 }
             },
-            date: new Date(game["end_time"] * 1000).toISOString()
+            date: new Date(game["end_time"] * 1000).toISOString(),
+            source: GameSourceName.CHESS_COM
         }));
 
     return {

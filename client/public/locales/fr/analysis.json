@@ -41,7 +41,8 @@
             "pgn": "Coller un PGN...",
             "fen": "Chaîne FEN...",
             "chessCom": "Nom d'utilisateur Chess.com...",
-            "lichess": "Nom d'utilisateur Lichess..."
+            "lichess": "Nom d'utilisateur Lichess...",
+            "combined": "Nom d'utilisateur Chess.com ou Lichess..."
         },
         "searchGamesButton": "Chercher des Parties",
         "uploadPGNButton": "Charger un fichier PGN",

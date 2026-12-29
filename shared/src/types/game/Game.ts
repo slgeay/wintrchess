@@ -1,6 +1,7 @@
 import z from "zod";
 import { validateFen } from "chess.js";
 
+import GameSourceName from "@/constants/game/GameSourceName";
 import TimeControl from "@/constants/game/TimeControl";
 import Variant from "@/constants/game/Variant";
 import PieceColour from "@/constants/PieceColour";
@@ -24,7 +25,9 @@ export const gameSchema = z.object({
         white: gamePlayerProfileSchema,
         black: gamePlayerProfileSchema
     }),
-    date: z.iso.datetime().optional()
+    date: z.iso.datetime().optional(),
+    // rpi5-selfhost: which site a searched game came from (listing icon)
+    source: z.enum(GameSourceName).optional()
 });
 
 export type Game = z.infer<typeof gameSchema>;

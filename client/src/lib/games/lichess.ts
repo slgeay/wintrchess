@@ -1,6 +1,7 @@
 import { StatusCodes } from "http-status-codes";
 
 import Game from "shared/types/game/Game";
+import GameSourceName from "shared/constants/game/GameSourceName";
 import { GameResult } from "shared/constants/game/GameResult";
 import { PieceColour, flipPieceColour } from "shared/constants/PieceColour";
 import TimeControl from "shared/constants/game/TimeControl";
@@ -106,7 +107,8 @@ async function getLichessGames(
                     result: results[PieceColour.BLACK]
                 }
             },
-            date: new Date(game.lastMoveAt).toISOString()
+            date: new Date(game.lastMoveAt).toISOString(),
+            source: GameSourceName.LICHESS
         } as Game;
     });
 
