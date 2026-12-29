@@ -16,7 +16,10 @@ import asyncHandler from "@/lib/asyncHandler";
 
 const router = Router();
 
-const maximumArchiveSize = Number(process.env.MAXIMUM_ARCHIVE_SIZE) || 50;
+// rpi5-selfhost: no archive cap on this single-user tailnet deployment
+// (upstream default of 50 filled up; archive/add returned HTTP 507 and
+// blocked the auto-analyse cron). MAXIMUM_ARCHIVE_SIZE env still overrides.
+const maximumArchiveSize = Number(process.env.MAXIMUM_ARCHIVE_SIZE) || Infinity;
 
 router.use("/analysis/archive",
     asyncHandler(accountAuthenticator()),
