@@ -3,7 +3,7 @@ import { RequestHandler, CookieOptions } from "express";
 export const secureCookieOptions: CookieOptions = {
     httpOnly: true,
     sameSite: true,
-    secure: true
+    secure: (process.env.ORIGIN || "").startsWith("https://")
 };
 
 // rpi5-selfhost: single-user build. Accounts, sign-in and sessions are
