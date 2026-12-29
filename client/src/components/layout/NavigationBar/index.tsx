@@ -7,7 +7,6 @@ import Typography from "@/components/Typography";
 import Button from "@/components/common/Button";
 import BlurBackground from "@/components/layout/BlurBackground";
 import Sidebar from "@/components/layout/sidebar/Sidebar";
-import authClient from "@/lib/auth";
 
 import HoverDropdown from "./HoverDropdown";
 import * as styles from "./NavigationBar.module.css";
@@ -29,11 +28,7 @@ function NavigationBar() {
 
     const [ sidebarOpen, setSidebarOpen ] = useState(false);
 
-    async function signOut() {
-        await authClient.signOut();
-        location.href = "/signin";
-    }
-
+    // rpi5-selfhost: sign-out removed (single-user build)
     return <div className={styles.wrapper}>
         <div className={styles.section}>
             <div className={styles.section}>
@@ -107,11 +102,6 @@ function NavigationBar() {
                         icon: iconInterfaceSettings,
                         label: t("settings"),
                         url: "/settings"
-                    },
-                    {
-                        icon: iconInterfaceSignin,
-                        label: t("navigationBar.profileMenu.signOut"),
-                        onClick: signOut
                     }
                 ]}
             >
