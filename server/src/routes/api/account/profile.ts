@@ -3,14 +3,15 @@ import { StatusCodes } from "http-status-codes";
 
 import { AuthedUserProfile } from "shared/types/UserProfile";
 import { accountAuthenticator } from "@/lib/security/account";
+import asyncHandler from "@/lib/asyncHandler";
 
 const path = "/profile";
 
 const router = Router();
 
-router.use(path, accountAuthenticator());
+router.use(path, asyncHandler(accountAuthenticator()));
 
-router.get(path, async (req, res) => {
+router.get(path, asyncHandler(async (req, res) => {
     if (!req.user) {
         return res.sendStatus(StatusCodes.UNAUTHORIZED);
     }
@@ -22,6 +23,6 @@ router.get(path, async (req, res) => {
         roles: req.user.roles,
         createdAt: req.user.createdAt.toISOString()
     } satisfies AuthedUserProfile);
-});
+}));
 
 export default router;

@@ -3,14 +3,18 @@ import { StatusCodes } from "http-status-codes";
 
 import Cookie from "shared/constants/Cookie";
 import InternalSession from "@/database/models/InternalSession";
+import asyncHandler from "@/lib/asyncHandler";
 
 function internalAuthenticator(redirect = false): RequestHandler {
     function reject(res: Response) {
-        res.status(StatusCodes.UNAUTHORIZED);
-        if (redirect) res.redirect("/internal/login");
+        if (redirect) return res.redirect("/internal/login");
+
+        // Always end the response: merely setting the status left
+        // unauthenticated API calls hanging forever
+        res.sendStatus(StatusCodes.UNAUTHORIZED);
     }
 
-    return async (req, res, next) => {
+    return asyncHandler(async (req, res, next) => {
         if (req.originalUrl.startsWith("/internal/login"))
             return next();
 
@@ -24,7 +28,7 @@ function internalAuthenticator(redirect = false): RequestHandler {
         if (!session) return reject(res);
 
         next();
-    };
+    });
 }
 
 export default internalAuthenticator;

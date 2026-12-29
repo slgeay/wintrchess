@@ -5,6 +5,7 @@ import { randomBytes } from "crypto";
 import Cookie from "shared/constants/Cookie";
 import InternalSession from "@/database/models/InternalSession";
 import { secureCookieOptions } from "@/lib/security/account";
+import asyncHandler from "@/lib/asyncHandler";
 
 const path = "/login";
 
@@ -12,12 +13,12 @@ const router = Router();
 
 router.use(path, express.text());
 
-router.post(path, async (req, res) => {
+router.post(path, asyncHandler(async (req, res) => {
     const password: string = req.body;
 
     // If password is incorrect
     if (password != process.env.INTERNAL_PASSWORD) {
-        res.sendStatus(StatusCodes.UNAUTHORIZED);
+        return res.sendStatus(StatusCodes.UNAUTHORIZED);
     }
 
     // Create session
@@ -35,6 +36,6 @@ router.post(path, async (req, res) => {
     );
 
     res.sendStatus(StatusCodes.OK);
-});
+}));
 
 export default router;

@@ -4,10 +4,11 @@ import { omit } from "lodash-es";
 
 import ArchivedGame from "@/database/models/ArchivedGame";
 import * as Archive from "@/lib/gameArchive";
+import asyncHandler from "@/lib/asyncHandler";
 
 const router = Router();
 
-router.get("/archived-game", async (req, res) => {
+router.get("/archived-game", asyncHandler(async (req, res) => {
     const gameId = req.query.id?.toString();
     if (!gameId) return res.sendStatus(StatusCodes.NOT_FOUND);
 
@@ -23,6 +24,6 @@ router.get("/archived-game", async (req, res) => {
     });
 
     return res.json(game);
-});
+}));
 
 export default router;

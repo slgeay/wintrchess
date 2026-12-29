@@ -2,9 +2,11 @@ import { Router } from "express";
 import { StatusCodes } from "http-status-codes";
 import { createChallenge } from "altcha-lib";
 
+import asyncHandler from "@/lib/asyncHandler";
+
 const router = Router();
 
-router.get("/captcha", async (req, res) => {
+router.get("/captcha", asyncHandler(async (req, res) => {
     if (!process.env.AUTH_SECRET) {
         return res.sendStatus(StatusCodes.INTERNAL_SERVER_ERROR);
     }
@@ -15,6 +17,6 @@ router.get("/captcha", async (req, res) => {
     });
 
     res.json(challenge);
-});
+}));
 
 export default router;

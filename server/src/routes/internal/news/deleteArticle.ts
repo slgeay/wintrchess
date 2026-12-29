@@ -3,6 +3,7 @@ import { StatusCodes } from "http-status-codes";
 
 import NewsArticle from "@/database/models/NewsArticle";
 import internalAuthenticator from "@/lib/security/internal";
+import asyncHandler from "@/lib/asyncHandler";
 
 const path = "/news/delete";
 
@@ -17,7 +18,7 @@ router.use(path,
     internalAuthenticator()
 );
 
-router.post(path, async (req, res) => {
+router.post(path, asyncHandler(async (req, res) => {
     const { id }: DeleteArticleRequest = req.body;
 
     if (!id) {
@@ -27,6 +28,6 @@ router.post(path, async (req, res) => {
     await NewsArticle.deleteOne({ id });
 
     res.sendStatus(StatusCodes.OK);
-});
+}));
 
 export default router;
