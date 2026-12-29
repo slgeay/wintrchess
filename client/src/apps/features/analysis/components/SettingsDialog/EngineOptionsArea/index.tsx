@@ -15,11 +15,23 @@ import * as styles from "../SettingsDialog.module.css";
 
 const engineVersionOptions = [
     {
-        label: "Stockfish 17 (68 MB)",
+        label: "Stockfish 19 (99 MB)",
+        value: EngineVersion.STOCKFISH_19
+    },
+    {
+        label: "Stockfish 19 Lite (Recommended)",
+        value: EngineVersion.STOCKFISH_19_LITE
+    },
+    {
+        label: "Stockfish 19 (Compatibility)",
+        value: EngineVersion.STOCKFISH_19_ASM
+    },
+    {
+        label: "Stockfish 17 (69 MB)",
         value: EngineVersion.STOCKFISH_17
     },
     {
-        label: "Stockfish 17 Lite (Recommended)",
+        label: "Stockfish 17 Lite",
         value: EngineVersion.STOCKFISH_17_LITE
     },
     {

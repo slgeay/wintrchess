@@ -46,7 +46,7 @@ export const defaultSettings: Settings = {
     analysis: {
         engine: {
             enabled: true,
-            version: EngineVersion.STOCKFISH_17_LITE,
+            version: EngineVersion.STOCKFISH_19_LITE,
             depth: 16,
             lines: 2,
             timeLimitEnabled: false,
@@ -74,6 +74,17 @@ export const defaultSettings: Settings = {
     bugReportingMode: false
 };
 
+// One-time engine upgrade: a stored Stockfish 17 version is mapped to its
+// Stockfish 19 counterpart (same variant), so existing browsers pick up the
+// new engines. The mapped blob is written back so this runs once; the write
+// is guarded because localStorage.setItem can throw (private browsing,
+// quota) and must not break store creation.
+const engineVersionMigration: Partial<Record<EngineVersion, EngineVersion>> = {
+    [EngineVersion.STOCKFISH_17_ASM]: EngineVersion.STOCKFISH_19_ASM,
+    [EngineVersion.STOCKFISH_17_LITE]: EngineVersion.STOCKFISH_19_LITE,
+    [EngineVersion.STOCKFISH_17]: EngineVersion.STOCKFISH_19
+};
+
 function fetchSettings() {
     const value = localStorage.getItem(LocalStorageKey.SETTINGS);
 
@@ -82,7 +93,29 @@ function fetchSettings() {
     if (value == null) return defaultSettingsCopy;
 
     try {
-        return merge(defaultSettingsCopy, JSON.parse(value));
+        const stored = JSON.parse(value);
+        const storedVersion = stored?.analysis?.engine?.version as
+            | EngineVersion
+            | undefined;
+        const migratedVersion = storedVersion
+            ? engineVersionMigration[storedVersion]
+            : undefined;
+
+        if (migratedVersion) {
+            stored.analysis.engine.version = migratedVersion;
+
+            try {
+                localStorage.setItem(
+                    LocalStorageKey.SETTINGS,
+                    JSON.stringify(stored)
+                );
+            } catch {
+                // Storage unavailable: use the migrated settings for this
+                // session only.
+            }
+        }
+
+        return merge(defaultSettingsCopy, stored);
     } catch {
         return defaultSettingsCopy;
     }
